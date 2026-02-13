@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Romantic Glow Page</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #c2185b;
+            overflow: hidden;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Floating Hearts Container */
+        .hearts-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        /* Center Content */
+        .content {
+            position: relative;
+            z-index: 2;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* GLOW IMAGE */
+        .center-img {
+            width: 250px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 0 25px #ff80ab;
+            transition: 0.4s;
+        }
+
+        .center-img:hover {
+            box-shadow: 0 0 40px #ffffff;
+        }
+
+        /* Buttons */
+        button {
+            padding: 10px 20px;
+            margin: 5px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        /* Play Button Glow */
+        #playPauseBtn {
+            background-color: white;
+            color: #c2185b;
+            box-shadow: 0 0 15px white;
+        }
+
+        #playPauseBtn:hover {
+            box-shadow: 0 0 25px white;
+        }
+
+        /* Next Button (Glow + Fade) */
+        #nextBtn {
+            background-color: black;
+            color: white;
+            opacity: 0;
+            pointer-events: none;
+            box-shadow: 0 0 15px black;
+            transition: opacity 1s ease, box-shadow 0.3s;
+        }
+
+        #nextBtn.show {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        #nextBtn:hover {
+            box-shadow: 0 0 25px white;
+        }
+
+        /* Hearts */
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            font-size: 20px;
+            color: #ffb6c1;
+            text-shadow: 0 0 10px white;
+            animation: floatUp linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-110vh);
+                opacity: 0;
+            }
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="hearts-container"></div>
+
+    <div class="content">
+        <img src="WhatsApp Image 2026-02-14 at 00.37.36.jpeg" class="center-img">
+
+        <button id="playPauseBtn">Play</button>
+        <button id="nextBtn">Next</button>
+    </div>
+
+    <audio id="bgMusic" src="i_love_i_love_i_love.mp3"></audio>
+
+    <script>
+        const music = document.getElementById("bgMusic");
+        const playPauseBtn = document.getElementById("playPauseBtn");
+        const nextBtn = document.getElementById("nextBtn");
+        const heartsContainer = document.querySelector(".hearts-container");
+
+        let hasStarted = false;
+
+        playPauseBtn.addEventListener("click", function () {
+
+            if (music.paused) {
+                music.play();
+                playPauseBtn.textContent = "Pause";
+
+                if (!hasStarted) {
+                    hasStarted = true;
+
+                    setTimeout(function () {
+                        nextBtn.classList.add("show");
+                    }, 10000);
+                }
+
+            } else {
+                music.pause();
+                playPauseBtn.textContent = "Play";
+            }
+        });
+
+        nextBtn.addEventListener("click", function () {
+            window.location.href = "page8.html";
+        });
+
+        function createHeart() {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤";
+
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = Math.random() * 20 + 15 + "px";
+            heart.style.animationDuration = Math.random() * 3 + 4 + "s";
+
+            heartsContainer.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        setInterval(createHeart, 400);
+    </script>
+
+</body>
+</html>

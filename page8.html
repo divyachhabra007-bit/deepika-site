@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Final Page</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: red;
+            color: white;
+            font-family: Arial, sans-serif;
+            height: 100vh;
+
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        h1 {
+            font-weight: bold;
+            font-size: 40px;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            background-color: white;
+            color: red;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: black;
+            color: white;
+        }
+    </style>
+
+</head>
+<body>
+
+    <h1>❤️ Ab toh maan jao! I love you so muchh! ❤️</h1>
+
+    <button onclick="goHome()">Return to Home</button>
+
+    <script>
+        function goHome() {
+            window.location.href = "index.html";
+        }
+    </script>
+
+</body>
+</html>

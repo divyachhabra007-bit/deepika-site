@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Romantic Page</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: pink;
+    font-family: Arial, sans-serif;
+    position: relative;
+}
+
+/* Main content */
+.container {
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+
+
+h2 {
+    margin-bottom: 20px;
+}
+
+#mainImage {
+    width: 400px;
+    max-width: 90%;
+    display: none;
+    margin-bottom: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    background-color: red;
+    color: white;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    background-color: darkred;
+}
+
+/* Hearts container */
+.hearts {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    display: none;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Heart shape */
+.heart {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: red;
+    transform: rotate(-45deg);
+    bottom: -100px; /* Always start from below screen */
+    animation: floatUp linear forwards;
+}
+
+.heart:before,
+.heart:after {
+    content: "";
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    background: red;
+    border-radius: 50%;
+}
+
+.heart:before {
+    top: -40px;
+    left: 0;
+}
+
+.heart:after {
+    left: 40px;
+    top: 0;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) rotate(-45deg);
+        opacity: 1;
+    }
+    to {
+        transform: translateY(-120vh) rotate(-45deg);
+        opacity: 0;
+    }
+}
+
+
+/* Image inside heart */
+.heart img {
+    position: absolute;
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    z-index: 2;
+}
+
+/* Floating animation */
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(-45deg);
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-110vh) rotate(-45deg);
+        opacity: 0;
+    }
+}
+.next-btn {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    padding: 8px 15px;
+    font-size: 14px;
+    background-color: white;
+    color: red;
+    border-radius: 20px;
+    text-decoration: none;
+    font-weight: bold;
+    display: none; /* Hidden initially */
+    z-index: 3;
+    transition: 0.3s ease;
+}
+
+.next-btn:hover {
+    background-color: red;
+    color: white;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="heartsContainer"></div>
+
+<div class="container">
+    <h2 id="topText">Click on the play button</h2>
+
+    <img id="mainImage" src="WhatsApp Image 2026-02-13 at 22.04.37.jpeg" alt="Main Image">
+
+    <button id="playBtn" onclick="toggleAudio()">▶ Play</button>
+
+    <audio id="myAudio">
+        <source src="Dil Laga Liya Maine Tumse Pyaar Karke.mp3" type="audio/mpeg">
+    </audio>
+</div>
+<a href="page2.html" class="next-btn" id="nextBtn">Next →</a>
+
+
+<script>
+const audio = document.getElementById("myAudio");
+const button = document.getElementById("playBtn");
+const image = document.getElementById("mainImage");
+const text = document.getElementById("topText");
+const heartsContainer = document.getElementById("heartsContainer");
+
+let heartsStarted = false;
+
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+
+    // Random horizontal position
+    heart.style.left = Math.random() * 100 + "vw";
+
+    // Random animation duration
+    heart.style.animationDuration = (5 + Math.random() * 3) + "s";
+
+    heart.innerHTML = `<img src="Screenshot 2026-02-13 225545.png" alt="love">`;
+
+    heartsContainer.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+
+
+function toggleAudio() {
+    if (audio.paused) {
+        audio.play();
+        button.innerHTML = "⏸ Pause";
+        image.style.display = "block";
+        text.style.display = "none";
+        heartsContainer.style.display = "block";
+
+        if (!heartsStarted) {
+            heartsStarted = true;
+            setInterval(createHeart, 400);
+        }
+
+        // 👇 Show next button after 5 seconds (only first time)
+        if (!nextShown) {
+            nextShown = true;
+            setTimeout(() => {
+                nextBtn.style.display = "block";
+            }, 5000);
+        }
+
+    } else {
+        audio.pause();
+        button.innerHTML = "▶ Play";
+    }
+}
+
+const nextBtn = document.getElementById("nextBtn");
+let nextShown = false;
+
+</script>
+
+</body>
+</html>
+
